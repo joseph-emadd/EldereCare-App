@@ -29,8 +29,10 @@ class _MissedAlarmScreenState extends State<MissedAlarmScreen> {
   String emergencyContactNumber = ''; // Store the emergency contact number
 
   // Twilio credentials - Place your account SID, auth token, and phone number here
-  final String accountSid = 'AIzaSyBiuSVEFRPC5h5VIDRhOxPqFklamGY1r_4'; // Replace with your Twilio Account SID
-  final String authToken = '635d0b7d836dc19b801d60024631eee3'; // Replace with your Twilio Auth Token
+  // Twilio credentials are passed at build time, never stored in the code:
+  // flutter run --dart-define=TWILIO_ACCOUNT_SID=... --dart-define=TWILIO_AUTH_TOKEN=...
+  final String accountSid = const String.fromEnvironment('TWILIO_ACCOUNT_SID');
+  final String authToken = const String.fromEnvironment('TWILIO_AUTH_TOKEN');
   final String fromPhoneNumber = '+19093513045'; // Replace with your Twilio phone number
 
   @override

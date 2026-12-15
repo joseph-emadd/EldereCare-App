@@ -2,9 +2,11 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class TwilioService {
-  final String accountSid = 'AC1fb95f9dd2631754f626ab7c6eddf041'; // Replace with your Twilio account SID
-  final String authToken = '635d0b7d836dc19b801d60024631eee3'; // Replace with your Twilio auth token
-  final String twilioNumber = '+19093513045'; // Your Twilio phone number
+  // Twilio credentials are passed at build time, never stored in the code:
+  // flutter run --dart-define=TWILIO_ACCOUNT_SID=... --dart-define=TWILIO_AUTH_TOKEN=... --dart-define=TWILIO_NUMBER=+1...
+  final String accountSid = const String.fromEnvironment('TWILIO_ACCOUNT_SID');
+  final String authToken = const String.fromEnvironment('TWILIO_AUTH_TOKEN');
+  final String twilioNumber = const String.fromEnvironment('TWILIO_NUMBER');
 
   Future<void> sendEmergencySMS(String toNumber, String message) async {
     final url = Uri.parse('https://api.twilio.com/2010-04-01/Accounts/$accountSid/Messages.json');
